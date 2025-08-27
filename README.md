@@ -1,40 +1,37 @@
-# PDF Embedder + Zillow Scraper
+# Zillow Price Scraper
 
 ## How It Works
-
-PDF Script:
-- Loads PDFs from `data/`
-- Splits into text chunks
-- Embeds with OpenAI
-- Saves to a local `chroma_db` for retrieval
-
-Zillow Script:
-- Reads Zillow links from an Excel file
-- Uses Playwright to open each page
-- Extracts list price, Zestimate, and title
+- Reads Zillow hyperlinks from an Excel file
+- Opens each page with Playwright
+- Extracts:
+  - Listing price
+  - Zestimate
+  - Page title
 - Saves results to `zillow_prices.csv`
 
 ## How to Run
 
-### PDF Embedding
-1. Install:
-   pip install langchain-community langchain-openai langchain-chroma python-dotenv
-2. Place PDFs in the `data/` folder.
-3. Create a `.env` file with:
-   OPENAI_API_KEY=your_key_here
-4. Run:
-   python pdf_script.py
+### 1. Install Dependencies
+pip install playwright openpyxl
+playwright install
 
-### Zillow Scraper
-1. Install:
-   pip install playwright openpyxl
-   playwright install
-2. Ensure your Excel file has a column of Zillow hyperlinks.
-3. Run:
-   python scraper.py --excel listings.xlsx --sheet Sheet1 --col Zillow
-4. Options:
-   --max_rows 10   → test mode
-   --headful       → see browser actions
-   --headless      → silent mode
-5. Results will be saved to:
-   zillow_prices.csv
+### 2. Prepare Excel File
+- Add a column with Zillow hyperlinks (must include header text like "Zillow")
+- Example:
+  | Address      | Zillow (Hyperlink)     |
+  |--------------|------------------------|
+  | 123 Main St  | https://zillow.com/... |
+
+### 3. Run Script
+python scraper.py --excel listings.xlsx --sheet Sheet1 --col Zillow
+
+### 4. Options
+--max_rows 10   → test mode, only scrape first 10 rows  
+--headful       → show browser actions  
+--headless      → silent run mode  
+
+### 5. Output
+- Results are saved to:
+  zillow_prices.csv
+- Columns include:
+  excel_row, url, status, list_price, zestimate, title
